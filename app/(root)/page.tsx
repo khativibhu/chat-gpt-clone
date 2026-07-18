@@ -1,32 +1,11 @@
-"use client"
-import { ModeToggle } from "@/components/ui/mode-toggle";
-import { UserButton } from "@clerk/nextjs";
-import { useQuery } from "@tanstack/react-query";
-import { useEffect , useState } from "react";
+import { startNewChat } from '@/features/home/actions/start-new-chat';
+import { redirect } from 'next/navigation';
+import React from 'react'
 
-export default function Home() {
-  
-  const {data, isLoading, error} = useQuery({
-     queryKey: ["data"],
-     queryFn: async() => {
-      const res = await fetch("https://jsonplaceholder.typicode.com/todos");
-      const data = await res.json();
-      return data;
-     }
-  });
+const HomePage = async () => {
+  const conversationId = await startNewChat();   //intialized a conversation that have this conversationId
 
-
-  if(isLoading){
-    return <h1>Loading...</h1>
-  }
-
-  if(error){
-    return <h1>Something went wrong</h1>
-  }
-
-  return (
-    <div>
-      {JSON.stringify(data)}
-    </div>
-  );
+  redirect(`/c/${conversationId}`);
 }
+
+export default HomePage
